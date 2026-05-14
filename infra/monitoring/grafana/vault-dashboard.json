@@ -1,0 +1,9 @@
+{
+  "title": "Vault Platform",
+  "panels": [
+    { "type": "timeseries", "title": "API Request Rate" },
+    { "type": "timeseries", "title": "Upload Throughput" },
+    { "type": "stat", "title": "Failed Transfers" },
+    { "type": "stat", "title": "Active Devices" }
+  ]
+}

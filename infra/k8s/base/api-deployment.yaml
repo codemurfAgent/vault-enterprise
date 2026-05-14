@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vault-api
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: vault-api
+  template:
+    metadata:
+      labels:
+        app: vault-api
+    spec:
+      containers:
+        - name: api
+          image: vault/api:latest
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - secretRef:
+                name: vault-api-secrets
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080

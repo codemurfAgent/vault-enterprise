@@ -1,0 +1,8 @@
+api:
+  image: vault/api:latest
+  replicas: 3
+frontend:
+  image: vault/frontend:latest
+  replicas: 2
+ingress:
+  host: vault.example.com

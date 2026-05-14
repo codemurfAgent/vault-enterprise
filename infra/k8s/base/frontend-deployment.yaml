@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vault-frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: vault-frontend
+  template:
+    metadata:
+      labels:
+        app: vault-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: vault/frontend:latest
+          ports:
+            - containerPort: 3000

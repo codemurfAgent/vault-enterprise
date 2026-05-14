@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-graphite-950 text-white antialiased;
+}
+
+* {
+  letter-spacing: 0;
+}
+
+.glass {
+  @apply border border-white/10 bg-white/[0.065] shadow-glass backdrop-blur-2xl;
+}
+
+.focus-ring {
+  @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30 focus-visible:ring-offset-0;
+}
